@@ -191,7 +191,9 @@
   .slip-hint { margin: -6px 0 12px; font-size: .98rem; color: var(--silver); }
   .slip-text { display: block; width: 100%; margin-top: 14px; padding: 12px; font: inherit; color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; }
   .slip-text[hidden] { display: none; }
-  .slip-note { margin: 16px 0 14px; font-size: .9rem; color: var(--muted); }
+  .slip-extra { margin: 12px 0 18px; padding-top: 12px; border-top: 1.5px solid var(--line); color: var(--silver); }
+  .ask-bot p { margin: 0 0 12px; color: var(--muted); }
+  .ask-bot p strong { color: var(--text); }
   .slip .btn { width: 100%; min-height: 50px; font-size: 1rem; }
 
   .fineprint { margin: 20px 0 0; color: var(--muted); font-size: .95rem; max-width: 64ch; }
@@ -302,6 +304,9 @@
     .numbers a { white-space: nowrap; }
     .ask { grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
     .slip { padding: 30px 28px 26px; }
+    .ask { grid-template-rows: auto 1fr; row-gap: 20px; }
+    .slip { grid-area: 1 / 2 / 3 / 3; }
+    .ask-bot .btn { width: fit-content; }
     .loc { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
     .map { margin-top: 0; }
     .map iframe { height: 420px; }
@@ -364,8 +369,7 @@
     .shop::after { clip-path: polygon(calc(var(--cut) + 2px) 0, calc(var(--cut) + 5px) 0, 5px 100%, 2px 100%); opacity: .6; }
   }
 
-  /* Бланк: спершу головне, потім решта; назви й пояснення у двох колонках */
-  .slip h4 { margin: 16px 0 6px; padding-bottom: 6px; border-bottom: 1.5px solid var(--line); font-size: .95rem; font-weight: 600; color: var(--silver); }
+  /* Бланк: назви й пояснення у двох колонках */
   .fields { margin: 0; }
   .fields div { display: grid; grid-template-columns: 8em 1fr; gap: 8px; padding: 5px 0; line-height: 1.45; }
   .fields dt { font-weight: 700; }
@@ -470,29 +474,28 @@
         <div class="ask-text">
           <h2 class="title" id="ask-title">Як дізнатись про наявність і ціну</h2>
           <p>Ціни на сайті не вказуємо: вони змінюються щодня. Назвемо актуальну, коли напишете або зателефонуєте.</p>
-          <p><strong>Щоб ми відповіли швидше,</strong> надішліть у Viber чи Telegram ці дані.</p>
+          <p><strong>Щоб ми відповіли швидше,</strong> надішліть у Viber ці дані.</p>
           <p>Залиште свій номер у повідомленні, і ми передзвонимо та уточнимо всі деталі.</p>
         </div>
 
         <aside class="slip" aria-labelledby="slip-title">
-          <h3 id="slip-title">Що написати в повідомленні</h3>
+          <h3 id="slip-title">Що написати у Viber</h3>
           <p class="slip-hint">Напишіть, що знаєте. Решту уточнимо.</p>
-          <h4>Головне</h4>
           <dl class="fields">
             <div><dt>Марка і модель</dt><dd>напр., Skoda Octavia</dd></div>
             <div><dt>Рік випуску</dt><dd>є в техпаспорті</dd></div>
             <div><dt>Яка деталь</dt><dd>або що сталося</dd></div>
             <div><dt>Ваш телефон</dt><dd>щоб передзвонити</dd></div>
           </dl>
-          <h4>Якщо є або потрібно</h4>
-          <dl class="fields">
-            <div><dt>VIN-код</dt><dd>є в техпаспорті</dd></div>
-            <div><dt>Доставка</dt><dd>місто й відділення</dd></div>
-          </dl>
-          <p class="slip-note">Скопіюйте шаблон і вставте його в месенджер.</p>
+          <p class="slip-extra">Якщо є, додайте VIN-код. Для доставки: місто й відділення.</p>
           <button class="btn btn-line" type="button" id="copy-btn"><span aria-live="polite">Скопіювати шаблон</span></button>
           <textarea class="slip-text" id="copy-text" rows="9" readonly hidden aria-label="Шаблон повідомлення"></textarea>
         </aside>
+
+        <div class="ask-bot">
+          <p><strong>Зручніше в Telegram?</strong> Там бот сам про все запитає.</p>
+          <a class="btn btn-chat" href="https://t.me/avtohata_zt_bot" target="_blank" rel="noopener"><svg class="i-tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.3 2.9 10.5c-1.1.45-1.1 1.1-.2 1.35l4.7 1.5 1.8 5.6c.2.6.1.85.75.85.5 0 .72-.23 1-.5l2.3-2.25 4.8 3.55c.9.5 1.5.25 1.75-.8L22.8 4.9c.3-1.3-.5-1.9-1.3-1.6zM8.5 13l9.4-5.9c.45-.28.85-.12.5.18L10.6 14.5l-.3 3.3L8.5 13z"/></svg>Написати боту</a>
+        </div>
       </div>
     </div>
   </section>
