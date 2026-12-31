@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>АвтоХата — автозапчастини в Житомирі | вул. Київська, 99</title>
+<title>АвтоХата — магазин автозапчастин у Житомирі | вул. Київська, 99</title>
 <meta name="description" content="АвтоХата в Житомирі: нові автозапчастини для європейських, азійських та інших авто, в наявності та під замовлення. Напишіть марку, модель, рік або VIN — скажемо про наявність і ціну. вул. Київська, 99, тел. +380 97 250 95 13.">
 <meta name="theme-color" content="#0B0C0F">
 <link rel="canonical" href="https://avtohata.com.ua/">
@@ -371,6 +371,17 @@
   .fields dt { font-weight: 700; }
   .fields dd { margin: 0; color: var(--muted); }
 
+  /* Часті запитання */
+  .faq { max-width: 760px; border-top: 1.5px solid var(--line); }
+  .faq details { border-bottom: 1.5px solid var(--line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 12px 0; font-size: 1.15rem; font-weight: 700; line-height: 1.35; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; color: var(--gold); font-size: 1.6rem; font-weight: 500; line-height: 1; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq p { margin: 0 0 18px; max-width: 60ch; color: var(--muted); }
+  .faq a, .fineprint a { color: var(--gold); }
+  @media (hover: hover) { .faq summary:hover { color: var(--gold-hi); } }
+
   /* адреса на золотому, як табличка на будинку */
   .place { background: var(--gold); color: #17120a; border-top: 0; }
   .place :focus-visible { outline-color: #17120a; }
@@ -392,7 +403,7 @@
   h1 { width: 100%; line-height: 0; }
   h1 .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   h1 .word { display: block; width: 100%; height: auto; }
-  .tagline { margin-top: 20px; }
+  h1 .tagline { display: block; margin-top: 20px; letter-spacing: normal; } /* частина h1, щоб Google бачив «автозапчастини в Житомирі» */
   @media (max-width: 759px) { h1 { margin-top: 10px; } }
   @media (min-width: 760px) { h1 { max-width: 514px; } }
 </style>
@@ -411,8 +422,8 @@
   <section class="hero glow">
     <div class="wrap">
       <div class="hero-text">
-        <h1><span class="name">АвтоХата</span><svg class="word" viewBox="0 0 800 128" fill-rule="evenodd" aria-hidden="true"><defs><linearGradient id="wS" gradientUnits="userSpaceOnUse" x1="0" y1="128" x2="400" y2="0"><stop offset="0" stop-color="#AEB4BD"/><stop offset="0.35" stop-color="#D5D9DE"/><stop offset="0.52" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#D0D4DA"/><stop offset="1" stop-color="#A4ABB5"/></linearGradient><linearGradient id="wG" gradientUnits="userSpaceOnUse" x1="413" y1="128" x2="800" y2="0"><stop offset="0" stop-color="#C99218"/><stop offset="0.3" stop-color="#E8B230"/><stop offset="0.52" stop-color="#FCE79C"/><stop offset="0.72" stop-color="#E8B230"/><stop offset="1" stop-color="#C08A15"/></linearGradient></defs><path fill="url(#wS)" d="M0 128L29 0H75L104 128H71L66.5 105H37.5L33 128ZM42.5 79.4H61.5L54.5 34.6H49.5ZM111 0H183L198 16.6V47.4L188 61.4L201 76.8V110.1L186 128H111ZM142 28.2V49.9H164L168 44.8V33.3L164 28.2ZM142 76.8V99.8H166L170 94.7V81.9L166 76.8ZM208 0H296V32H268V128H236V32H208ZM319 0H385L401 17.9V110.1L385 128H319L303 110.1V17.9ZM339 30.7L334 37.1V90.9L339 97.3H365L370 90.9V37.1L365 30.7Z"/><path fill="url(#wG)" d="M413 0H449L464 37.1L479 0H515L482 64L515 128H479L464 90.9L449 128H413L446 64ZM522 128L551 0H597L626 128H593L588.5 105H559.5L555 128ZM564.5 79.4H583.5L576.5 34.6H571.5ZM617 0H705V32H677V128H645V32H617ZM696 128L725 0H771L800 128H767L762.5 105H733.5L729 128ZM738.5 79.4H757.5L750.5 34.6H745.5Z"/></svg></h1>
-        <p class="tagline">Нові автозапчастини в&nbsp;Житомирі</p>
+        <h1><span class="name">АвтоХата</span> <svg class="word" viewBox="0 0 800 128" fill-rule="evenodd" aria-hidden="true"><defs><linearGradient id="wS" gradientUnits="userSpaceOnUse" x1="0" y1="128" x2="400" y2="0"><stop offset="0" stop-color="#AEB4BD"/><stop offset="0.35" stop-color="#D5D9DE"/><stop offset="0.52" stop-color="#FFFFFF"/><stop offset="0.7" stop-color="#D0D4DA"/><stop offset="1" stop-color="#A4ABB5"/></linearGradient><linearGradient id="wG" gradientUnits="userSpaceOnUse" x1="413" y1="128" x2="800" y2="0"><stop offset="0" stop-color="#C99218"/><stop offset="0.3" stop-color="#E8B230"/><stop offset="0.52" stop-color="#FCE79C"/><stop offset="0.72" stop-color="#E8B230"/><stop offset="1" stop-color="#C08A15"/></linearGradient></defs><path fill="url(#wS)" d="M0 128L29 0H75L104 128H71L66.5 105H37.5L33 128ZM42.5 79.4H61.5L54.5 34.6H49.5ZM111 0H183L198 16.6V47.4L188 61.4L201 76.8V110.1L186 128H111ZM142 28.2V49.9H164L168 44.8V33.3L164 28.2ZM142 76.8V99.8H166L170 94.7V81.9L166 76.8ZM208 0H296V32H268V128H236V32H208ZM319 0H385L401 17.9V110.1L385 128H319L303 110.1V17.9ZM339 30.7L334 37.1V90.9L339 97.3H365L370 90.9V37.1L365 30.7Z"/><path fill="url(#wG)" d="M413 0H449L464 37.1L479 0H515L482 64L515 128H479L464 90.9L449 128H413L446 64ZM522 128L551 0H597L626 128H593L588.5 105H559.5L555 128ZM564.5 79.4H583.5L576.5 34.6H571.5ZM617 0H705V32H677V128H645V32H617ZM696 128L725 0H771L800 128H767L762.5 105H733.5L729 128ZM738.5 79.4H757.5L750.5 34.6H745.5Z"/></svg>
+          <span class="tagline">Нові автозапчастини в&nbsp;Житомирі</span></h1>
         <p class="lead">Запчастини для європейських, азійських та інших авто: в наявності та під замовлення. Напишіть або зателефонуйте — скажемо, чи є потрібна деталь і скільки вона коштує.</p>
         <p class="ship">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H2V6h12v10H9M14 10h4l4 3v3h-2M16 16h-2"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>
@@ -495,7 +506,20 @@
         <li><strong>Автомасла та автохімія</strong></li>
         <li><strong>Автотовари та аксесуари</strong></li>
       </ul>
-      <p class="fineprint">Зручна оплата: готівкою або карткою. Відправляємо Новою поштою та Укрпоштою по Україні, доставка платна.</p>
+      <p class="fineprint">Зручна оплата: готівкою або карткою. Відправляємо Новою поштою та Укрпоштою по Україні, доставка платна. <a href="/dostavka/">Докладніше про доставку й оплату</a></p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 class="title" id="faq-title">Часті запитання</h2>
+      <div class="faq">
+        <details><summary>Чи є запчастини на моє авто?</summary><p>Продаємо нові запчастини для європейських, азійських та інших авто. Напишіть марку, модель і рік, і ми скажемо, чи є потрібна деталь.</p></details>
+        <details><summary>Не знаю VIN-коду. Що робити?</summary><p>VIN-код є в техпаспорті. Якщо його немає під рукою, напишіть марку, модель, рік і яка деталь потрібна. Решту уточнимо.</p></details>
+        <details><summary>Скільки чекати деталь під замовлення?</summary><p>Привеземо від кількох годин до наступного дня.</p></details>
+        <details><summary>Я з іншого міста. Можна замовити?</summary><p>Так, відправляємо по Україні Новою поштою та Укрпоштою. Доставка платна. <a href="/dostavka/">Як замовити з доставкою</a></p></details>
+        <details><summary>Як можна оплатити?</summary><p>Готівкою або карткою.</p></details>
+      </div>
     </div>
   </section>
 
@@ -539,6 +563,7 @@
 <footer>
   <div class="wrap">
     АвтоХата · Житомир, вул. Київська, 99 · <a href="tel:+380972509513">+380 97 250 95 13</a>, <a href="tel:+380639896484">+380 63 989 64 84</a>, <a href="tel:+380963504069">+380 96 350 40 69</a>
+    <br><a href="/dostavka/">Доставка й оплата</a>
   </div>
 </footer>
 

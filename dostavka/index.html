@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доставка й оплата автозапчастин | АвтоХата, Житомир</title>
+<meta name="description" content="Відправляємо автозапчастини по Україні Новою поштою та Укрпоштою. Як замовити з доставкою, що написати і як оплатити. АвтоХата, Житомир, тел. +380 97 250 95 13.">
+<link rel="canonical" href="https://avtohata.com.ua/dostavka/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://avtohata.com.ua/dostavka/">
+<meta property="og:site_name" content="АвтоХата">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Доставка автозапчастин по Україні — АвтоХата">
+<meta property="og:description" content="Відправляємо Новою поштою та Укрпоштою. Напишіть, яка деталь потрібна, і назвіть своє відділення.">
+<meta property="og:image" content="https://avtohata.com.ua/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "АвтоХата", "item": "https://avtohata.com.ua/" },
+    { "@type": "ListItem", "position": 2, "name": "Доставка й оплата", "item": "https://avtohata.com.ua/dostavka/" }
+  ]
+}
+</script>
+
+<meta name="theme-color" content="#0B0C0F">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<style>
+  /* Кольори й елементи ті самі, що на головній (index.html) */
+  :root {
+    --bg: #0B0C0F;
+    --panel: #14161B;
+    --panel-2: #1B1E25;
+    --line: #2B2F38;
+    --text: #ECEEF1;
+    --muted: #A3A9B3;
+    --gold: #E8B230;
+    --gold-hi: #F7D56A;
+    --gold-lo: #B98513;
+    --silver: #C9CDD2;
+    --ok: #3DBE7A;
+    --bad: #E5584D;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    margin: 0; /* фон задано в html: сніг летить між фоном і текстом */
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    padding-bottom: 100px; /* місце під нижню панель на телефоні */
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  .wrap { width: min(100% - 40px, 1080px); margin-inline: auto; }
+
+  /* ---------- Шапка ---------- */
+  .top { padding: 18px 0; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; text-decoration: none;
+           display: inline-flex; align-items: center; gap: 10px; }
+  .brand img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+  .top-phone { font-weight: 700; text-decoration: none; white-space: nowrap; color: var(--gold); }
+  @media (max-width: 350px) { .top .wrap { gap: 8px; } .top-phone { font-size: .92rem; } }
+  .top-phone:hover { color: var(--gold-hi); }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; padding: 0 22px;
+    border-radius: 10px; border: 2px solid transparent;
+    font: inherit; font-weight: 750; font-size: 1.05rem; text-decoration: none; cursor: pointer;
+    transition: background-color .15s, color .15s, border-color .15s, transform .12s;
+    text-align: center;
+    position: relative;
+  }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn-call { background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)) border-box; color: #1A1305; }
+  .btn:active, .num:active { transform: scale(.97); }
+  @media (hover: hover) { .btn-call:hover { background: var(--gold-hi); } }
+  .btn-chat { background: var(--panel-2); color: var(--text); border-color: var(--silver); }
+  @media (hover: hover) { .btn-chat:hover { background: var(--silver); color: #0B0C0F; } }
+  .btn-line { background: transparent; color: var(--gold); border-color: var(--gold); }
+  @media (hover: hover) { .btn-line:hover { background: var(--gold); color: #1A1305; } }
+
+  footer { padding: 28px 0 32px; border-top: 1.5px solid var(--line); color: var(--muted); font-size: .95rem; }
+  footer a { display: inline-block; padding: 8px 0; color: var(--gold); white-space: nowrap; }
+  /* ---------- Нижня панель (тільки телефон) ---------- */
+  .dock {
+    position: fixed; z-index: 20; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; padding: 6px;
+    background: rgba(27,30,37,.95); border: 1px solid rgba(255,255,255,.1); border-radius: 20px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.6);
+    backdrop-filter: blur(8px);
+  }
+  .dock .btn { min-height: 52px; padding: 0 4px; gap: 7px; border: 0; border-radius: 14px; font-size: clamp(.8rem, 3.8vw, .96rem); font-weight: 700; }
+  .dock .btn svg { width: 20px; height: 20px; }
+  .dock .btn-chat, .dock .btn-chat:hover { background: none; color: var(--text); }
+  .dock .btn-chat + .btn-chat::before { content: ""; position: absolute; left: 0; top: 15px; bottom: 15px; width: 1px; background: rgba(255,255,255,.13); }
+  /* кольори месенджерів, щоб значки впізнавали одразу */
+  .i-viber { color: #9A8CFF; }
+  .i-tg { color: #37B4F0; }
+  .btn-chat:hover .i-viber, .btn-chat:hover .i-tg { color: inherit; }
+  .dock .i-viber, .dock .btn-chat:hover .i-viber { color: #9A8CFF; }
+  .dock .i-tg, .dock .btn-chat:hover .i-tg { color: #37B4F0; }
+
+
+  .crumbs { font-size: .95rem; color: var(--muted); }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; margin: 0; padding: 0; }
+  .crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--gold-lo); }
+  .crumbs a { display: inline-block; padding: 8px 0; color: var(--gold); }
+  .intro { padding: 14px 0 52px; }
+  h1 { margin: 14px 0 0; max-width: 16ch; font-size: clamp(2.2rem, 9.6vw, 3.9rem); line-height: 1.04; font-weight: 900; letter-spacing: -.035em; text-wrap: balance; }
+  .lead { margin: 20px 0 0; max-width: 52ch; color: var(--silver); font-size: 1.15rem; }
+  .actions { display: grid; gap: 12px; margin-top: 28px; }
+  section.block { padding: 52px 0; border-top: 1.5px solid var(--line); }
+  h2 { margin: 0 0 18px; font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 850; color: #C3CAD3; }
+  .cols { display: grid; gap: 44px; }
+  .cols p { margin: 0 0 12px; max-width: 48ch; color: var(--muted); }
+  .cols p strong { color: var(--text); }
+  .steps { list-style: none; counter-reset: n; margin: 0; padding: 0; max-width: 760px; border-top: 1.5px solid var(--line); }
+  .steps li { counter-increment: n; display: grid; grid-template-columns: 2.2rem 1fr; padding: 18px 0; border-bottom: 1.5px solid var(--line); }
+  .steps li::before { content: counter(n); color: var(--gold); font-size: 1.7rem; font-weight: 850; line-height: 1.1; }
+  .steps strong { font-size: 1.2rem; line-height: 1.35; }
+  .steps p { margin: 6px 0 0; color: var(--muted); }
+  .phones { display: grid; justify-items: start; }
+  .phones a { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 1.25rem; font-weight: 700; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .phones svg { width: 20px; height: 20px; }
+  .place { background: var(--gold); color: #17120a; border-top: 0 !important; }
+  .place :focus-visible { outline-color: #17120a; }
+  .place h2 { color: #17120a; }
+  .place address { font-style: normal; font-size: 1.35rem; font-weight: 800; line-height: 1.3; }
+  .place address small { display: block; font-size: 1.05rem; font-weight: 600; }
+  .place .btn-call { margin-top: 18px; background: #14161B; color: var(--gold-hi); }
+  @media (hover: hover) { .place .btn-call:hover { background: #000; } }
+  .place .cols p { color: #17120a; }
+  .hours { width: 100%; border-collapse: collapse; margin: 0 0 14px; }
+  .hours th, .hours td { padding: 9px 0; border-bottom: 1.5px solid rgba(23,18,10,.28); text-align: left; vertical-align: top; font-weight: 600; }
+  .hours td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hours small { display: block; font-size: .9rem; font-weight: 400; color: #4A3608; }
+  footer { border-top: 0; }
+  @media (max-width: 759px) { .actions { display: none; } }
+  @media (min-width: 760px) {
+    body { padding-bottom: 0; }
+    .dock { display: none; }
+    .top { padding: 26px 0; }
+    .intro { padding: 20px 0 72px; }
+    section.block { padding: 72px 0; }
+    .actions { grid-template-columns: auto auto auto; justify-content: start; }
+    .cols { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .place .btn-call { width: fit-content; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo-96.png" alt="" width="40" height="40">АвтоХата</a>
+    <a class="top-phone" href="tel:+380972509513">+380 97 250 95 13</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <nav class="crumbs" aria-label="Шлях сторінками">
+      <ol><li><a href="/">АвтоХата</a></li><li aria-current="page">Доставка й оплата</li></ol>
+    </nav>
+    <h1>Доставка автозапчастин по Україні</h1>
+    <p class="lead">Надішлемо деталь Новою поштою або Укрпоштою. Якщо ви в Житомирі, приїжджайте до магазину на Київському ринку.</p>
+    <div class="actions">
+      <a class="btn btn-call" href="tel:+380972509513"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Зателефонувати</a>
+      <a class="btn btn-chat" href="viber://chat?number=%2B380972509513"><svg class="i-viber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z"/></svg>Viber</a>
+      <a class="btn btn-chat" href="https://t.me/avtohata_zt_bot" target="_blank" rel="noopener"><svg class="i-tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.3 2.9 10.5c-1.1.45-1.1 1.1-.2 1.35l4.7 1.5 1.8 5.6c.2.6.1.85.75.85.5 0 .72-.23 1-.5l2.3-2.25 4.8 3.55c.9.5 1.5.25 1.75-.8L22.8 4.9c.3-1.3-.5-1.9-1.3-1.6zM8.5 13l9.4-5.9c.45-.28.85-.12.5.18L10.6 14.5l-.3 3.3L8.5 13z"/></svg>Telegram</a>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">Як замовити з доставкою</h2>
+      <ol class="steps">
+        <li><div><strong>Напишіть, що шукаєте</strong><p>Марка, модель і рік авто та назва деталі. Якщо маєте VIN-код, додайте його.</p></div></li>
+        <li><div><strong>Дізнайтеся ціну й наявність</strong><p>Скажемо, чи є деталь зараз, чи її треба замовляти.</p></div></li>
+        <li><div><strong>Назвіть місто й відділення</strong><p>Уточніть, якою поштою вам зручніше: Новою чи Укрпоштою.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Умови">
+    <div class="wrap cols">
+      <div>
+        <h2>Доставка</h2>
+        <p><strong>Доставка платна.</strong> Вартість пересилання уточнюйте, коли замовляєте.</p>
+        <p>Деталь під замовлення привеземо від кількох годин до наступного дня. Час у дорозі поштою до цього не входить.</p>
+      </div>
+      <div>
+        <h2>Оплата</h2>
+        <p>Готівкою або карткою.</p>
+        <p>Цін на сайті немає, бо вони змінюються щодня. Актуальну назвемо в розмові чи повідомленні.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Телефони, адреса й години ті самі, що на головній. Змінюючи там, змініть і тут. -->
+  <section class="block place" aria-labelledby="contact">
+    <div class="wrap cols">
+      <div>
+        <h2 id="contact">Зв’язок і адреса</h2>
+        <div class="phones">
+        <a href="tel:+380972509513"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+380 97 250 95 13</a>
+        <a href="tel:+380639896484"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+380 63 989 64 84</a>
+        <a href="tel:+380963504069"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+380 96 350 40 69</a>
+      </div>
+        <address style="margin-top:18px">вул. Київська,&nbsp;99<small>Житомир, на Київському ринку</small></address>
+        <a class="btn btn-call" href="https://www.google.com/maps/dir/?api=1&destination=50.2700188,28.6954521&destination_place_id=ChIJVUt1RwBlLEcRgyu1SoFnQV8" target="_blank" rel="noopener">Прокласти маршрут</a>
+      </div>
+      <div>
+        <h2>Години роботи</h2>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Пн–Чт</th><td>9:00–18:00</td></tr>
+            <tr><th scope="row">Пт<small>час може відрізнятися, краще зателефонувати</small></th><td>9:00–16:00</td></tr>
+            <tr><th scope="row">Сб</th><td>Вихідний</td></tr>
+            <tr><th scope="row">Нд</th><td>9:00–16:00</td></tr>
+          </tbody>
+        </table>
+        <p>Чи відчинено зараз і коли святкові вихідні, видно <a href="/">на головній</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="/">На головну</a></div>
+</footer>
+
+<nav class="dock" aria-label="Швидкий зв’язок">
+  <a class="btn btn-call" href="tel:+380972509513"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Подзвонити</a>
+      <a class="btn btn-chat" href="viber://chat?number=%2B380972509513"><svg class="i-viber" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 0C9.473.028 5.333.344 3.02 2.467 1.302 4.187.696 6.7.633 9.817.57 12.933.488 18.776 6.12 20.36h.003l-.004 2.416s-.037.977.61 1.177c.777.242 1.234-.5 1.98-1.302.407-.44.972-1.084 1.397-1.58 3.85.326 6.812-.416 7.15-.525.776-.252 5.176-.816 5.892-6.657.74-6.02-.36-9.83-2.34-11.546-.596-.55-3.006-2.3-8.375-2.323 0 0-.395-.025-1.037-.017zm.058 1.693c.545-.004.88.017.88.017 4.542.02 6.717 1.388 7.222 1.846 1.675 1.435 2.53 4.868 1.906 9.897v.002c-.604 4.878-4.174 5.184-4.832 5.395-.28.09-2.882.737-6.153.524 0 0-2.436 2.94-3.197 3.704-.12.12-.26.167-.352.144-.13-.033-.166-.188-.165-.414l.02-4.018c-4.762-1.32-4.485-6.292-4.43-8.895.054-2.604.543-4.738 1.996-6.173 1.96-1.773 5.474-2.018 7.11-2.03zm.38 2.602c-.167 0-.303.135-.304.302 0 .167.133.303.3.305 1.624.01 2.946.537 4.028 1.592 1.073 1.046 1.62 2.468 1.633 4.334.002.167.14.3.307.3.166-.002.3-.138.3-.304-.014-1.984-.618-3.596-1.816-4.764-1.19-1.16-2.692-1.753-4.447-1.765zm-3.96.695c-.19-.032-.4.005-.616.117l-.01.002c-.43.247-.816.562-1.146.932-.002.004-.006.004-.008.008-.267.323-.42.638-.46.948-.008.046-.01.093-.007.14 0 .136.022.27.065.4l.013.01c.135.48.473 1.276 1.205 2.604.42.768.903 1.5 1.446 2.186.27.344.56.673.87.984l.132.132c.31.308.64.6.984.87.686.543 1.418 1.027 2.186 1.447 1.328.733 2.126 1.07 2.604 1.206l.01.014c.13.042.265.064.402.063.046.002.092 0 .138-.008.31-.036.627-.19.948-.46.004 0 .003-.002.008-.005.37-.33.683-.72.93-1.148l.003-.01c.225-.432.15-.842-.18-1.12-.004 0-.698-.58-1.037-.83-.36-.255-.73-.492-1.113-.71-.51-.285-1.032-.106-1.248.174l-.447.564c-.23.283-.657.246-.657.246-3.12-.796-3.955-3.955-3.955-3.955s-.037-.426.248-.656l.563-.448c.277-.215.456-.737.17-1.248-.217-.383-.454-.756-.71-1.115-.25-.34-.826-1.033-.83-1.035-.137-.165-.31-.265-.502-.297zm4.49.88c-.158.002-.29.124-.3.282-.01.167.115.312.282.324 1.16.085 2.017.466 2.645 1.15.63.688.93 1.524.906 2.57-.002.168.13.306.3.31.166.003.305-.13.31-.297.025-1.175-.334-2.193-1.067-2.994-.74-.81-1.777-1.253-3.05-1.346h-.024zm.463 1.63c-.16.002-.29.127-.3.287-.008.167.12.31.288.32.523.028.875.175 1.113.422.24.245.388.62.416 1.164.01.167.15.295.318.287.167-.008.295-.15.287-.317-.03-.644-.215-1.178-.58-1.557-.367-.378-.893-.574-1.52-.607h-.018z"/></svg>Viber</a>
+      <a class="btn btn-chat" href="https://t.me/avtohata_zt_bot" target="_blank" rel="noopener"><svg class="i-tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.3 2.9 10.5c-1.1.45-1.1 1.1-.2 1.35l4.7 1.5 1.8 5.6c.2.6.1.85.75.85.5 0 .72-.23 1-.5l2.3-2.25 4.8 3.55c.9.5 1.5.25 1.75-.8L22.8 4.9c.3-1.3-.5-1.9-1.3-1.6zM8.5 13l9.4-5.9c.45-.28.85-.12.5.18L10.6 14.5l-.3 3.3L8.5 13z"/></svg>Telegram</a>
+</nav>
+
+<script>
+  /* Viber на комп'ютері: номер потрібен без «+» */
+  if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="viber://"]'), function (a) {
+      a.setAttribute('href', 'viber://chat?number=380972509513');
+    });
+  }
+</script>
+</body>
+</html>
