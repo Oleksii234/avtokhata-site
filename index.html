@@ -71,7 +71,6 @@
     --ok: #3DBE7A;
     --bad: #E5584D;
     --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-slip: "Courier New", Courier, monospace;
   }
 
   * { box-sizing: border-box; }
@@ -96,6 +95,7 @@
            display: inline-flex; align-items: center; gap: 10px; }
   .brand img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
   .top-phone { font-weight: 700; text-decoration: none; white-space: nowrap; color: var(--gold); }
+  @media (max-width: 350px) { .top .wrap { gap: 8px; } .top-phone { font-size: .92rem; } }
   .top-phone:hover { color: var(--gold-hi); }
 
   /* ---------- Hero ---------- */
@@ -126,9 +126,8 @@
     background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 45%, var(--gold-lo) 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  /* сніг на літерах заголовка малює скрипт (див. «Об'ємний сніг») */
   h1 { position: relative; }
-  .tagline { margin: 16px 0 0; font-size: clamp(1.25rem, 4.5vw, 1.65rem); font-weight: 650; line-height: 1.25; max-width: 24ch; }
+  .tagline { margin: 16px 0 0; font-size: clamp(1.25rem, 4.5vw, 1.65rem); font-weight: 650; line-height: 1.25; }
   .lead { margin: 16px 0 0; max-width: 46ch; color: var(--muted); }
 
   .ship { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 0; max-width: 46ch; font-weight: 650; line-height: 1.4; }
@@ -150,16 +149,18 @@
     min-height: 56px; padding: 0 22px;
     border-radius: 10px; border: 2px solid transparent;
     font: inherit; font-weight: 750; font-size: 1.05rem; text-decoration: none; cursor: pointer;
-    transition: background-color .15s, color .15s, border-color .15s;
+    transition: background-color .15s, color .15s, border-color .15s, transform .12s;
+    text-align: center;
     position: relative;
   }
   .btn svg:not(.dust) { width: 22px; height: 22px; flex: none; }
-  .btn-call { background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)); color: #1A1305; }
-  .btn-call:hover { background: var(--gold-hi); }
+  .btn-call { background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo)) border-box; color: #1A1305; }
+  .btn:active, .num:active { transform: scale(.97); }
+  @media (hover: hover) { .btn-call:hover { background: var(--gold-hi); } }
   .btn-chat { background: var(--panel-2); color: var(--text); border-color: var(--silver); }
-  .btn-chat:hover { background: var(--silver); color: #0B0C0F; }
+  @media (hover: hover) { .btn-chat:hover { background: var(--silver); color: #0B0C0F; } }
   .btn-line { background: transparent; color: var(--gold); border-color: var(--gold); }
-  .btn-line:hover { background: var(--gold); color: #1A1305; }
+  @media (hover: hover) { .btn-line:hover { background: var(--gold); color: #1A1305; } }
 
   /* Фото входу */
   .numbers { display: grid; justify-items: start; margin: 18px 0 0; color: var(--muted); font-size: .95rem; }
@@ -175,11 +176,10 @@
   .shop figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; }
 
   /* ---------- Секції ---------- */
-  section.block { padding: 60px 0; border-top: 1.5px solid var(--line); }
+  section.block { position: relative; overflow: hidden; padding: 60px 0; border-top: 1.5px solid var(--line); }
   h2.title { margin: 0 0 22px; font-size: clamp(1.7rem, 6vw, 2.3rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 850; }
-  h2.title::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 12px; background: linear-gradient(90deg, var(--gold-hi), var(--gold-lo)); border-radius: 2px; }
 
-  /* заголовки секцій: срібні літери; об'ємний сніг на них малює скрипт нижче */
+  /* заголовки секцій: срібні літери */
   h2.title { position: relative; color: #C3CAD3; }
 
   .ask { display: grid; gap: 28px; }
@@ -193,68 +193,45 @@
     border: 1.5px solid var(--gold-lo);
     border-radius: 8px;
     padding: 24px 22px 22px;
-    font-family: var(--font-slip);
     box-shadow: 0 20px 40px -24px rgba(0,0,0,.9);
   }
-  .slip h3 { margin: 0 0 14px; font-family: var(--font); font-size: 1.25rem; color: var(--gold); }
-  .slip-hint { margin: -6px 0 8px; font-family: var(--font); font-size: .98rem; color: var(--silver); }
-  .field { display: block; padding: 10px 0 8px; border-bottom: 2px dashed var(--line); }
-  .field b { display: block; font-size: .95rem; color: var(--text); }
-  .field span { display: block; font-size: .85rem; color: var(--muted); }
+  .slip h3 { margin: 0 0 14px; font-size: 1.25rem; line-height: 1.3; color: var(--gold); }
+  .slip-hint { margin: -6px 0 12px; font-size: .98rem; color: var(--silver); }
+  .field { padding: 5px 0; line-height: 1.45; }
+  .field b { color: var(--text); }
+  .field b::after { content: ": "; }
+  .field span { color: var(--muted); }
+  .slip-text { display: block; width: 100%; margin-top: 14px; padding: 12px; font: inherit; color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; }
+  .slip-text[hidden] { display: none; }
   .slip-note { margin: 16px 0 14px; font-size: .9rem; color: var(--muted); }
-  .slip .btn { width: 100%; min-height: 50px; font-family: var(--font); font-size: 1rem; }
+  .slip .btn { width: 100%; min-height: 50px; font-size: 1rem; }
 
-  .two { display: grid; gap: 22px; }
-  .card { background: var(--panel); border: 1.5px solid var(--line); border-radius: 10px; padding: 22px; }
-  .card h3 { margin: 0 0 10px; font-size: 1.2rem; }
-  .card p { margin: 0 0 10px; }
-  .card p:last-child { margin-bottom: 0; }
-  .card.no { border-left: 6px solid var(--bad); }
-  .card.yes { border-left: 6px solid var(--ok); }
-  .card ul { margin: 0; padding-left: 1.2em; }
-  .card li { margin: 4px 0; }
   .fineprint { margin: 20px 0 0; color: var(--muted); font-size: .95rem; max-width: 64ch; }
 
-  .except {
-    margin: 22px 0 0; padding: 12px 16px; max-width: 66ch;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-    font-size: 1.05rem; line-height: 1.5; color: var(--silver);
-  }
-  .except strong { color: var(--text); }
+  .perks { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--line); }
+  .perks li { padding: 18px 0; border-bottom: 1.5px solid var(--line); }
+  .perks strong { display: block; font-size: 1.35rem; font-weight: 750; line-height: 1.3; letter-spacing: -0.01em; }
+  .perks span { display: block; margin-top: 6px; max-width: 62ch; color: var(--muted); }
 
-  .callout {
-    margin: 30px 0 0; padding: 4px 0 4px 18px; max-width: 30ch;
-    border-left: 5px solid var(--gold);
-    font-size: clamp(1.35rem, 5vw, 1.85rem); line-height: 1.3; font-weight: 500; color: var(--text);
-  }
-  .callout strong { font-weight: 800; color: var(--gold-hi); }
-
-  .perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .perks li {
-    position: relative;
-    background: var(--panel); border: 1.5px solid var(--line); border-top: 3px solid var(--gold);
-    border-radius: 10px; padding: 20px 20px 22px;
-    font-size: 1.15rem; font-weight: 650; line-height: 1.35;
-  }
-  .perks li strong { display: block; font-weight: 750; }
-  .perks li span { display: block; margin-top: 8px; font-size: .98rem; font-weight: 500; line-height: 1.45; color: var(--muted); }
-  .perks li::before {
-    content: ""; display: block; width: 34px; height: 34px; margin-bottom: 14px; border-radius: 50%;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231A1305' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat,
-      linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
-  }
+  /* ---------- Фон: золоте світіння і контури деталей. Лежать під текстом і снігом ---------- */
+  .glow { background: radial-gradient(90% 420px at 90% 0, rgba(232,178,48,.08), rgba(232,178,48,.03) 45%, transparent 75%); }
+  .hero.glow { background: radial-gradient(48% 48% at 74% 50%, rgba(232,178,48,.1), rgba(232,178,48,.035) 50%, transparent); } /* за фото, без краю під шапкою */
+  .part { position: absolute; z-index: -1; pointer-events: none; fill: none; stroke: var(--silver); stroke-width: 1.5; opacity: .11; }
+  .part * { vector-effect: non-scaling-stroke; }
+  .part-disc { width: 240px; right: -120px; top: -36px; }
+  .part-piston { height: 230px; right: -8px; bottom: -40px; transform: rotate(38deg); }
 
   /* Адреса, години, карта */
   address { font-style: normal; font-size: 1.2rem; font-weight: 650; line-height: 1.35; }
-  .park { margin: 14px 0 0; padding-left: 14px; border-left: 3px solid var(--gold-lo); color: var(--silver); font-size: 1rem; line-height: 1.5; max-width: 40ch; }
+  .park { margin: 14px 0 0; color: var(--silver); font-size: 1rem; line-height: 1.5; max-width: 40ch; }
   .park strong { color: var(--text); }
   address small { display: block; margin-top: 4px; font-size: 1rem; font-weight: 500; color: var(--muted); }
   .hours { width: 100%; border-collapse: collapse; margin: 18px 0 8px; }
   .hours th, .hours td { text-align: left; padding: 9px 12px; border-bottom: 1.5px solid var(--line); }
   .hours th { font-weight: 600; width: 38%; }
   .hours tr.today th, .hours tr.today td { background: var(--panel-2); font-weight: 800; color: var(--gold-hi); }
-  .hours tr.today th { border-left: 5px solid var(--gold); padding-left: 7px; }
+  .hours tr.today th { box-shadow: inset 5px 0 0 var(--gold); }
+  .holiday-note { margin: 12px 0 0; font-weight: 700; color: var(--gold-hi); }
   .hours-note { margin: 8px 0 0; color: var(--muted); font-size: .93rem; }
   .map { margin-top: 22px; position: relative; }
   .map iframe { display: block; width: 100%; height: 340px; border: 0; border-radius: 10px; background: var(--panel-2); }
@@ -276,7 +253,6 @@
   .dock .btn svg { width: 20px; height: 20px; }
   .dock .btn-chat, .dock .btn-chat:hover { background: none; color: var(--text); }
   .dock .btn-chat + .btn-chat::before { content: ""; position: absolute; left: 0; top: 15px; bottom: 15px; width: 1px; background: rgba(255,255,255,.13); }
-  .dock .btn:active { transform: scale(.97); }
   /* кольори месенджерів, щоб значки впізнавали одразу */
   .i-viber { color: #9A8CFF; }
   .i-tg { color: #37B4F0; }
@@ -291,6 +267,7 @@
     box-shadow: 0 30px 60px -20px rgba(0,0,0,.9);
   }
   dialog#call-dialog::backdrop { background: rgba(0,0,0,.72); }
+  html:has(#call-dialog[open]) { overflow: hidden; }
   .sheet { padding: 20px 20px 22px; }
   .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .sheet-head h2 { margin: 0; font-size: 1.3rem; letter-spacing: -0.01em; }
@@ -307,9 +284,17 @@
     background: var(--panel-2); border: 1.5px solid var(--line);
     font-size: 1.25rem; font-weight: 750; letter-spacing: .01em;
   }
-  .num:hover { border-color: var(--gold); color: var(--gold-hi); }
-  .num small { font-size: .85rem; font-weight: 500; color: var(--muted); }
+  @media (hover: hover) { .num:hover { border-color: var(--gold); color: var(--gold-hi); } }
   @media (max-width: 759px) {
+    /* першим видно магазин: фото на всю ширину, далі назва і «відчинено» */
+    .hero { padding-top: 0; }
+    .hero::before, .hero::after { display: none; }
+    .hero .wrap { gap: 30px; }
+    .shop { order: -1; margin-inline: -20px; }
+    .shop img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 40%; border: 0; border-radius: 0; box-shadow: none; }
+    .hero-text { display: flex; flex-direction: column; align-items: flex-start; }
+    .lead, .ship, .numbers { order: 1; }
+    .status { margin-top: 16px; }
     .actions { display: none; } /* на телефоні ці кнопки є в нижній панелі .dock */
     dialog#call-dialog { margin: auto 0 0 0; width: 100%; max-width: none; border-radius: 18px 18px 0 0; border-bottom: 0; }
     .sheet { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
@@ -330,23 +315,26 @@
     .numbers a { white-space: nowrap; }
     .ask { grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
     .slip { padding: 30px 28px 26px; }
-    .two { grid-template-columns: 1fr 1fr; gap: 28px; }
-    .perks { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .perks li:first-child { grid-column: 1 / -1; }
-    .perks li:first-child span { max-width: 52ch; }
     .loc { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
     .map { margin-top: 0; }
     .map iframe { height: 420px; }
     .map-links { grid-template-columns: auto auto; justify-content: start; }
     section.block { padding: 80px 0; }
+    .part { opacity: .14; }
+    .part-disc { width: 440px; right: auto; top: auto; left: max(-140px, calc(50% - 720px)); bottom: -150px; }
+    .part-piston { height: 400px; right: max(40px, calc(50% - 520px)); bottom: auto; top: 10px; }
+  }
+
+  @media (min-width: 760px) and (max-width: 999px) {
+    .shop { max-width: none; }
+    .shop img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; }
+    .map-links { grid-template-columns: 1fr; }
   }
 
   @media (min-width: 1000px) {
     .hero .wrap { grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
     h1 { font-size: min(7.2rem, 8.5vw); }
     .shop { max-width: none; }
-    .perks { gap: 22px; }
-    .perks li { font-size: 1.15rem; padding: 22px 22px 24px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -366,11 +354,11 @@
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero glow">
     <div class="wrap">
       <div class="hero-text">
         <h1><span class="a">Авто</span><span class="b">Хата</span></h1>
-        <p class="tagline">Нові автозапчастини в Житомирі</p>
+        <p class="tagline">Нові автозапчастини в&nbsp;Житомирі</p>
         <p class="lead">Запчастини для європейських, азійських та інших авто: в наявності та під замовлення. Напишіть або зателефонуйте — скажемо, чи є потрібна деталь і скільки вона коштує.</p>
         <p class="ship">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 16H2V6h12v10H9M14 10h4l4 3v3h-2M16 16h-2"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>
@@ -411,17 +399,18 @@
   </section>
 
   <section class="block" aria-labelledby="ask-title">
+    <svg class="part part-disc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="91"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="45"/><circle cx="100" cy="100" r="18"/><circle cx="100.0" cy="67.0" r="5"/><circle cx="131.4" cy="89.8" r="5"/><circle cx="119.4" cy="126.7" r="5"/><circle cx="80.6" cy="126.7" r="5"/><circle cx="68.6" cy="89.8" r="5"/><path d="M160.0 100.0L181.0 113.1M152.0 130.0L163.6 151.8M130.0 152.0L129.2 176.6M100.0 160.0L86.9 181.0M70.0 152.0L48.2 163.6M48.0 130.0L23.4 129.2M40.0 100.0L19.0 86.9M48.0 70.0L36.4 48.2M70.0 48.0L70.8 23.4M100.0 40.0L113.1 19.0M130.0 48.0L151.8 36.4M152.0 70.0L176.6 70.8"/></svg>
     <div class="wrap">
       <div class="ask">
         <div class="ask-text">
           <h2 class="title" id="ask-title">Як дізнатись про наявність і ціну</h2>
           <p>Ціни на сайті не вказуємо: вони змінюються щодня. Назвемо актуальну, коли напишете або зателефонуєте.</p>
-          <p><strong>Щоб ми відповіли швидше,</strong> надішліть у Viber чи Telegram дані з бланка.</p>
+          <p><strong>Щоб ми відповіли швидше,</strong> надішліть у Viber чи Telegram ці дані.</p>
           <p>Залиште свій номер у повідомленні, і ми передзвонимо та уточнимо всі деталі.</p>
         </div>
 
         <aside class="slip" aria-labelledby="slip-title">
-          <h3 id="slip-title">Запит на запчастину</h3>
+          <h3 id="slip-title">Що написати в повідомленні</h3>
           <p class="slip-hint">Напишіть, що знаєте. Решту уточнимо.</p>
           <div class="field"><b>Марка і модель</b><span>наприклад, Skoda Octavia</span></div>
           <div class="field"><b>Рік випуску</b><span>є в техпаспорті</span></div>
@@ -430,13 +419,15 @@
           <div class="field"><b>Ваш телефон</b><span>щоб ми могли передзвонити</span></div>
           <div class="field"><b>Доставка, якщо потрібна</b><span>місто та відділення Нової пошти чи Укрпошти</span></div>
           <p class="slip-note">Скопіюйте шаблон і вставте його в месенджер.</p>
-          <button class="btn btn-line" type="button" id="copy-btn">Скопіювати шаблон повідомлення</button>
+          <button class="btn btn-line" type="button" id="copy-btn"><span aria-live="polite">Скопіювати шаблон</span></button>
+          <textarea class="slip-text" id="copy-text" rows="9" readonly hidden aria-label="Шаблон повідомлення"></textarea>
         </aside>
       </div>
     </div>
   </section>
 
   <section class="block" aria-labelledby="stock-title">
+    <svg class="part part-piston" viewBox="0 0 120 240" aria-hidden="true"><path d="M14 14Q14 6 22 6H98Q106 6 106 14V84Q106 92 98 92H84Q78 76 60 76T36 92H22Q14 92 14 84Z"/><path d="M14 20H106M14 26H106M14 34H106M14 40H106M14 48H106M14 54H106"/><circle cx="60" cy="92" r="11"/><path d="M44 100L48 178M76 100L72 178M54 110L56 172M66 110L64 172"/><path d="M44 100A18 18 0 0 1 76 100"/><circle cx="60" cy="204" r="30"/><circle cx="60" cy="204" r="19"/><path d="M26 204H41M79 204H94"/></svg>
     <div class="wrap">
       <h2 class="title" id="stock-title">Що в нас є</h2>
       <ul class="perks">
@@ -445,11 +436,10 @@
         <li><strong>Автотовари та аксесуари</strong></li>
       </ul>
       <p class="fineprint">Зручна оплата: готівкою або карткою. Відправляємо Новою поштою та Укрпоштою по Україні, доставка платна.</p>
-      <p class="callout">Не впевнені, чи є ваша деталь? <strong>Напишіть або зателефонуйте, перевіримо.</strong></p>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="loc-title">
+  <section class="block glow" aria-labelledby="loc-title">
     <div class="wrap">
       <h2 class="title" id="loc-title">Де нас знайти</h2>
       <div class="loc">
@@ -457,7 +447,7 @@
           <address>Житомир,<br>вул. Київська, 99<small>на Київському ринку</small></address>
           <p class="park"><strong>Можна під’їхати на авто:</strong> зупиніться на краю дороги біля входу.</p>
 
-          <!-- ГОДИНИ РОБОТИ: змінювати тільки тут (дані для таблиці й статусу «відчинено»).
+          <!-- ГОДИНИ РОБОТИ: дані для таблиці й статусу «відчинено». Змінюючи, оновіть і openingHoursSpecification у JSON-LD.
                data-days: 0=неділя, 1=понеділок ... 6=субота. Для вихідного data-open/data-close не потрібні. -->
           <table class="hours">
             <caption class="sr-only" style="position:absolute;left:-9999px">Години роботи</caption>
@@ -468,6 +458,7 @@
               <tr data-days="0" data-open="09:00" data-close="16:00"><th scope="row">Нд</th><td>9:00–16:00</td></tr>
             </tbody>
           </table>
+          <p class="holiday-note" id="holiday" hidden></p>
           <p class="hours-note">У п’ятницю час роботи може відрізнятися, тому для уточнення краще зателефонувати.</p>
         </div>
 
@@ -499,7 +490,7 @@
   <a class="btn btn-chat" href="https://t.me/avtohata_zt_bot" target="_blank" rel="noopener"><svg class="i-tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.3 2.9 10.5c-1.1.45-1.1 1.1-.2 1.35l4.7 1.5 1.8 5.6c.2.6.1.85.75.85.5 0 .72-.23 1-.5l2.3-2.25 4.8 3.55c.9.5 1.5.25 1.75-.8L22.8 4.9c.3-1.3-.5-1.9-1.3-1.6zM8.5 13l9.4-5.9c.45-.28.85-.12.5.18L10.6 14.5l-.3 3.3L8.5 13z"/></svg>Telegram</a>
 </nav>
 
-<!-- Вибір номера для дзвінка. Номери змінюються тут, більше ніде. -->
+<!-- Вибір номера для дзвінка. Якщо міняєте номер: ще шапка, .numbers, підвал, .dock, кнопки Viber і telephone у JSON-LD. -->
 <dialog id="call-dialog" aria-labelledby="call-title">
   <div class="sheet">
     <div class="sheet-head">
@@ -507,8 +498,8 @@
       <button type="button" class="sheet-close" data-close aria-label="Закрити">&times;</button>
     </div>
     <ul class="numlist">
-      <li><a class="num" href="tel:+380972509513"><span>+380 97 250 95 13</span><small>Viber</small></a></li>
-      <li><a class="num" href="tel:+380639896484"><span>+380 63 989 64 84</span><small>Telegram</small></a></li>
+      <li><a class="num" href="tel:+380972509513" autofocus><span>+380 97 250 95 13</span></a></li>
+      <li><a class="num" href="tel:+380639896484"><span>+380 63 989 64 84</span></a></li>
       <li><a class="num" href="tel:+380963504069"><span>+380 96 350 40 69</span></a></li>
     </ul>
   </div>
@@ -552,17 +543,34 @@
     });
   });
 
-  var now = kyivNow();
+  var now = null;
   /* графік на день через i днів від сьогодні; null = вихідний */
   function isHoliday(i) { return HOLIDAYS.indexOf(new Date(now.date + i * 86400000).toISOString().slice(0, 10)) !== -1; }
   function hoursOn(i) { return isHoliday(i) ? null : schedule[(now.day + i) % 7]; }
-  var box = document.getElementById('status');
-  if (now && box) {
+  var box = document.getElementById('status'), note = document.getElementById('holiday');
+  var months = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+  rows.forEach(function (r) { r.usual = r.querySelector('td').textContent; });
+
+  function showStatus() {
+    now = kyivNow();
+    if (!now || !box) return;
     rows.forEach(function (r) {
+      r.classList.remove('today');
+      r.querySelector('td').textContent = r.usual;
       if (r.dataset.days.split(',').indexOf(String(now.day)) === -1) return;
       r.classList.add('today');
       if (isHoliday(0)) r.querySelector('td').textContent = 'Сьогодні вихідний';
     });
+
+    /* свято в найближчі 7 днів: попереджаємо заздалегідь */
+    var soon = [];
+    for (var h = 0; h < 7; h++) {
+      if (!isHoliday(h)) continue;
+      var hd = new Date(now.date + h * 86400000);
+      soon.push(hd.getUTCDate() + ' ' + months[hd.getUTCMonth()]);
+    }
+    note.textContent = soon.length ? soon.join(', ') + ': вихідний' : '';
+    note.hidden = !soon.length;
 
     var today = hoursOn(0);
     var text, cls;
@@ -573,16 +581,20 @@
       for (var i = 0; i < 8; i++) {
         var d = (now.day + i) % 7, s = hoursOn(i);
         if (s && (i > 0 || now.min < toMin(s.open))) {
-          when = (i === 0 ? 'сьогодні' : i === 1 ? 'завтра' : dayNames[d]) + ' о ' + fmt(s.open);
+          when = (i === 0 ? 'сьогодні' : i === 1 ? 'завтра' : dayNames[d]) + ' о\u00A0' + fmt(s.open);
           break;
         }
       }
-      text = 'Зараз зачинено' + (when ? ' · відчиняємось ' + when : ''); cls = 'is-closed';
+      text = 'Зачинено' + (when ? ' · відчиняємось ' + when : ''); cls = 'is-closed';
     }
-    box.textContent = text;
+    if (box.textContent !== text) box.textContent = text;
     box.className = 'status ' + cls;
     box.hidden = false;
   }
+  showStatus();
+  window.setInterval(showStatus, 30000);
+  window.addEventListener('pageshow', showStatus);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) showStatus(); });
 
   /* ---------- Viber: на комп'ютері номер потрібен без «+» ---------- */
   if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
@@ -598,7 +610,7 @@
       a.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
     });
     dlg.addEventListener('click', function (e) {
-      if (e.target === dlg || (e.target.closest && e.target.closest('[data-close]'))) dlg.close();
+      if (e.target === dlg || (e.target.closest && e.target.closest('[data-close], .num'))) dlg.close();
     });
   }
 
@@ -645,103 +657,8 @@
     });
   }
 
-  /* ---------- Об'ємний сніг на заголовках. Щоб вимкнути, змініть true на false ---------- */
+  /* ---------- Сніг на блоках і шапка на назві. Щоб вимкнути, змініть true на false ---------- */
   var SNOWCAPS = true;
-  function buildCaps(el, uid) {
-    var old = el.querySelector('svg.caps');
-    if (old) old.parentNode.removeChild(old);
-    var NS = 'http://www.w3.org/2000/svg';
-    var cs = window.getComputedStyle(el), fs = parseFloat(cs.fontSize);
-    var ctx2 = document.createElement('canvas').getContext('2d');
-    ctx2.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-    if (typeof ctx2.measureText('A').actualBoundingBoxAscent !== 'number') return;
-    var rect = el.getBoundingClientRect();
-    var seed = uid * 9301 + 49297;
-    function R() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'caps');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('width', rect.width);
-    svg.setAttribute('height', rect.height);
-    svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible;pointer-events:none;filter:drop-shadow(0 1.2px .8px rgba(6,16,40,.7))';
-    svg.innerHTML = '<defs><linearGradient id="sg' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f4f9ff"/><stop offset=".8" stop-color="#cfe0f3"/><stop offset="1" stop-color="#9db9dd"/></linearGradient></defs>';
-
-    /* 1) літери: позиція і висота кожної */
-    var letters = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), range = document.createRange(), node;
-    while ((node = walker.nextNode())) {
-      var txt = node.nodeValue;
-      for (var i = 0; i < txt.length; i++) {
-        var ch = txt.charAt(i);
-        if (!/[A-Za-zЀ-ӿ]/.test(ch)) continue;
-        range.setStart(node, i); range.setEnd(node, i + 1);
-        var r = range.getBoundingClientRect();
-        if (!r.width) continue;
-        var m = ctx2.measureText(ch);
-        var asc = m.fontBoundingBoxAscent || fs * 0.9;
-        letters.push({ ch: ch, x: r.left - rect.left, w: r.width, top: r.top - rect.top + asc - m.actualBoundingBoxAscent });
-      }
-    }
-
-    /* 2) сегменти снігу: різна форма для плоских, круглих, гострих літер, частина літер без снігу */
-    var SPLIT = 'УуЖжХхXxYyVvWw', POINT = 'АA', ROUND = 'ОоСсЕеЄєЗзЭэЯяaOCSDGQ';
-    var runs = [], cur = null;
-    letters.forEach(function (L, idx) {
-      var skip = R() < 0.2 && idx > 0 && idx < letters.length - 1;
-      var yb = L.top - fs * 0.005, segs = [], hr = R();
-      if (skip) { cur = null; return; }
-      if (SPLIT.indexOf(L.ch) >= 0) {
-        segs.push({ xl: L.x, xr: L.x + L.w * 0.36, yb: yb, h: fs * (0.06 + 0.04 * hr) });
-        segs.push({ xl: L.x + L.w * 0.64, xr: L.x + L.w, yb: yb, h: fs * (0.06 + 0.04 * R()) });
-      } else if (POINT.indexOf(L.ch) >= 0) {
-        segs.push({ xl: L.x + L.w * 0.28, xr: L.x + L.w * 0.72, yb: yb + fs * 0.005, h: fs * (0.06 + 0.04 * hr) });
-      } else if (ROUND.indexOf(L.ch) >= 0) {
-        segs.push({ xl: L.x + L.w * 0.12, xr: L.x + L.w * 0.88, yb: yb, h: fs * (0.07 + 0.05 * hr) });
-      } else {
-        segs.push({ xl: L.x + L.w * 0.01, xr: L.x + L.w * 0.99, yb: yb, h: fs * (0.09 + 0.07 * hr) });
-      }
-      segs.forEach(function (sg, si) {
-        if (cur && (Math.abs(cur.yb - yb) > fs * 0.15 || sg.xl - cur.lastX > fs * 0.5)) cur = null;
-        if (!cur) { cur = []; cur.yb = yb; runs.push(cur); }
-        cur.push(sg); cur.lastX = sg.xr;
-        if (segs.length > 1 && si === 0) cur = null;      /* «ріжки» Х, У, Ж не з'єднуємо мостиком */
-      });
-    });
-
-    /* 3) один суцільний сугроб на кожну групу літер */
-    function f(v) { return Math.round(v * 10) / 10; }
-    function mid(a, b) { return f((a.x + b.x) / 2) + ',' + f((a.y + b.y) / 2); }
-    var html = '';
-    runs.forEach(function (run) {
-      var pts = [], j, n, t, x, y, sg;
-      for (var q = 0; q < run.length; q++) {                         /* верхня лінія зліва направо */
-        sg = run[q]; n = Math.max(3, Math.round((sg.xr - sg.xl) / (fs * 0.1)));
-        for (j = 0; j <= n; j++) {
-          t = j / n; x = sg.xl + (sg.xr - sg.xl) * t;
-          y = sg.yb - sg.h * Math.pow(Math.sin(Math.PI * t), 0.8) * (0.86 + 0.28 * R());
-          if (j === 0 || j === n) y = sg.yb - fs * 0.01;
-          pts.push({ x: x, y: y });
-        }
-      }
-      for (q = run.length - 1; q >= 0; q--) {                        /* нижня лінія справа наліво, з краплями */
-        sg = run[q]; n = Math.max(3, Math.round((sg.xr - sg.xl) / (fs * 0.1)));
-        for (j = n; j >= 0; j--) {
-          t = j / n; x = sg.xl + (sg.xr - sg.xl) * t;
-          y = sg.yb + fs * (0.008 + 0.022 * Math.pow(Math.sin(Math.PI * t * (2 + 3 * R())), 2) + 0.006 * R());
-          if (false) {
-            var dl = fs * (0.07 + 0.13 * R()), dw = fs * 0.035;
-            pts.push({ x: x + dw, y: y }); pts.push({ x: x, y: y + dl }); pts.push({ x: x - dw, y: y });
-          } else { pts.push({ x: x, y: y }); }
-        }
-      }
-      var d = 'M' + mid(pts[pts.length - 1], pts[0]);
-      for (var u = 0; u < pts.length; u++) d += ' Q' + f(pts[u].x) + ',' + f(pts[u].y) + ' ' + mid(pts[u], pts[(u + 1) % pts.length]);
-      html += '<path d="' + d + 'Z" fill="url(#sg' + uid + ')"/>';
-    });
-    svg.insertAdjacentHTML('beforeend', html);
-    el.appendChild(svg);
-  }
   /* легка «присипка» снігом по верхньому краю блоків (фото, бланк, картки, карта) */
   function dust(el, host, uid) {
     var olds = host.querySelectorAll('svg.dust'), z;
@@ -799,8 +716,6 @@
     if (mapf) dust(mapf, mapf.parentNode, 103);
     var bt = [document.querySelector('.actions .btn-call'), document.querySelector('.map-links .btn-call'), document.getElementById('copy-btn')];
     for (var b = 0; b < bt.length; b++) if (bt[b]) dust(bt[b], bt[b], 120 + b);   /* присипка лише на деяких кнопках */
-    var li = document.querySelectorAll('.perks li');
-    for (var q = 0; q < li.length; q++) if (q === 0 || q === 2) dust(li[q], li[q], 110 + q);   /* не на всіх: «трохи присипало» */
   }
   /* новорічна шапка на першу літеру назви */
   function santa(el) {
@@ -836,40 +751,38 @@
       '</g>';
     el.appendChild(svg);
   }
-  function allCaps() {
-    var hs = document.querySelectorAll('h2.title');
-    for (var q = 0; q < hs.length; q++) buildCaps(hs[q], q + 1);
-  }
   function allSnow() { allDust(); var t1 = document.querySelector('h1'); if (t1) santa(t1); }
   if (SNOWCAPS) {
     allSnow();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(allSnow);
     window.addEventListener('load', allSnow);
     var capsTimer = 0;
-    window.addEventListener('resize', function () { window.clearTimeout(capsTimer); capsTimer = window.setTimeout(allSnow, 150); });
+    var capsW = window.innerWidth;
+    window.addEventListener('resize', function () { if (window.innerWidth === capsW) return; capsW = window.innerWidth; window.clearTimeout(capsTimer); capsTimer = window.setTimeout(allSnow, 150); });
   }
 
   /* ---------- Копіювання шаблону повідомлення ---------- */
   var btn = document.getElementById('copy-btn');
   var template = 'Добрий день! Потрібна запчастина.\nМарка і модель: \nРік випуску: \nVIN-код: \nЯка деталь або що сталося: \nМій телефон: \nДоставка (місто, відділення Нової пошти/Укрпошти), якщо потрібна: ';
   if (btn) {
-    var original = btn.textContent;
+    var label = btn.querySelector('span'), original = label.textContent, back = 0;
+    function say(t) {
+      label.textContent = t;
+      window.clearTimeout(back);
+      back = window.setTimeout(function () { label.textContent = original; }, 3500);
+    }
+    /* запасний шлях: показуємо текст, щоб його можна було скопіювати вручну */
+    function fallback() {
+      var ta = document.getElementById('copy-text'), ok = false;
+      ta.value = template; ta.hidden = false; ta.focus(); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) { /* лишається текст у полі */ }
+      if (ok) ta.hidden = true;
+      say(ok ? 'Скопійовано' : 'Скопіюйте текст нижче');
+    }
     btn.addEventListener('click', function () {
-      function done() {
-        btn.textContent = 'Скопійовано. Вставте у Viber або Telegram';
-        setTimeout(function () { btn.textContent = original; }, 3500);
-      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(template).then(done, fallback);
+        navigator.clipboard.writeText(template).then(function () { say('Скопійовано'); }, fallback);
       } else { fallback(); }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = template; ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { /* нічого */ }
-        document.body.removeChild(ta);
-      }
     });
   }
 })();
